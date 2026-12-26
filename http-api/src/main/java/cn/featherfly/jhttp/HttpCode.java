@@ -2,7 +2,7 @@
 /*
  * All rights Reserved, Designed By zhongj
  * @Title: HttpCode.java
- * @Package cn.featherfly.common.http
+ * @Package cn.featherfly.jhttp
  * @Description: todo (用一句话描述该文件做什么)
  * @author: zhongj
  * @date: 2021-03-05 12:24:05

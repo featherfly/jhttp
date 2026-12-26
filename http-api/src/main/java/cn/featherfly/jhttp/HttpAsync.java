@@ -5,13 +5,11 @@ import java.io.File;
 import java.io.OutputStream;
 import java.io.Serializable;
 import java.util.Map;
-import java.util.function.BiConsumer;
 import java.util.function.Function;
 
 import cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer;
 import cn.featherfly.jhttp.request.BasicMethodHttpRequestBuilder;
 import cn.featherfly.jhttp.request.FormMethodHttpRequestBuilder;
-import cn.featherfly.jhttp.request.HttpReQuestBuilderImpl.FormMethodHttpRequestBuilderImpl;
 import cn.featherfly.jhttp.request.HttpRequestAware;
 import cn.featherfly.jhttp.request.HttpRequestBuilder;
 
@@ -41,7 +39,7 @@ public final class HttpAsync {
      * Checks if is deserialize with content type.
      *
      * @return true, if is deserialize with content type
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#isDeserializeWithContentType()
+     * @see cn.featherfly.jhttp.HttpSyncClient#isDeserializeWithContentType()
      */
     public static boolean isDeserializeWithContentType() {
         return CLIENT.isDeserializeWithContentType();
@@ -52,7 +50,7 @@ public final class HttpAsync {
      *
      * @param requestBuilder the request builder
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpClient#get(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(Function)
      */
     public static HttpRequestCompletion<String> get(
         Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
@@ -66,8 +64,7 @@ public final class HttpAsync {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClient#get(java.util.function.Function,
-     *      java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#get(Function, Class)
      */
     public static <R> HttpRequestCompletion<R> get(
         Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder, Class<R> responseType) {
@@ -79,7 +76,7 @@ public final class HttpAsync {
      *
      * @param url the url
      * @return the completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(String)
      */
     public static HttpRequestCompletion<String> get(String url) {
         return CLIENT.get(url);
@@ -91,8 +88,7 @@ public final class HttpAsync {
      * @param url the url
      * @param params the params
      * @return the completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String,
-     *      java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(String, Map)
      */
     public static HttpRequestCompletion<String> get(String url, Map<String, Serializable> params) {
         return CLIENT.get(url, params);
@@ -105,8 +101,7 @@ public final class HttpAsync {
      * @param params the params
      * @param headers the headers
      * @return the completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(String, Map, Map)
      */
     public static HttpRequestCompletion<String> get(String url, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -120,8 +115,8 @@ public final class HttpAsync {
      * @param url the url
      * @param responseType the response type
      * @return the completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String,
-     *      java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(String,
+     *      Class)
      */
     public static <R> HttpRequestCompletion<R> get(String url, Class<R> responseType) {
         return CLIENT.get(url, responseType);
@@ -135,8 +130,7 @@ public final class HttpAsync {
      * @param params the params
      * @param responseType the response type
      * @return the completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(String, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> get(String url, Map<String, Serializable> params,
         Class<R> responseType) {
@@ -152,8 +146,7 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(String, Map, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> get(String url, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -167,8 +160,7 @@ public final class HttpAsync {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClient#head(java.util.function.Function,
-     *      java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#head(Function, Class)
      */
     public static <R> HttpRequestCompletion<R> head(
         Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder, Class<R> responseType) {
@@ -180,7 +172,7 @@ public final class HttpAsync {
      *
      * @param requestBuilder the request builder
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpClient#head(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(Function)
      */
     public static HttpRequestCompletion<String> head(
         Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
@@ -192,7 +184,7 @@ public final class HttpAsync {
      *
      * @param url the url
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(String)
      */
     public static HttpRequestCompletion<String> head(String url) {
         return CLIENT.head(url);
@@ -204,8 +196,7 @@ public final class HttpAsync {
      * @param url the url
      * @param params the params
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String,
-     *      java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(String, Map)
      */
     public static HttpRequestCompletion<String> head(String url, Map<String, Serializable> params) {
         return CLIENT.head(url, params);
@@ -218,8 +209,7 @@ public final class HttpAsync {
      * @param params the params
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(String, Map, Map)
      */
     public static HttpRequestCompletion<String> head(String url, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -233,8 +223,7 @@ public final class HttpAsync {
      * @param url the url
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String,
-     *      java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(String, Class)
      */
     public static <R> HttpRequestCompletion<R> head(String url, Class<R> responseType) {
         return CLIENT.head(url, responseType);
@@ -248,8 +237,7 @@ public final class HttpAsync {
      * @param params the params
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(String, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> head(String url, Map<String, Serializable> params,
         Class<R> responseType) {
@@ -265,8 +253,7 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(String, Map, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> head(String url, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -278,7 +265,7 @@ public final class HttpAsync {
      *
      * @param requestBuilder the request builder
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpClient#post(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(Function)
      */
     public static HttpRequestCompletion<String> post(
         Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
@@ -295,8 +282,7 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClientImpl#post(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#post(String, Object, Map, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> post(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -311,8 +297,7 @@ public final class HttpAsync {
      * @param params the params
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClientImpl#post(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#post(String, Object, Map, Map)
      */
     public static HttpRequestCompletion<String> post(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -326,8 +311,7 @@ public final class HttpAsync {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClient#post(java.util.function.Function,
-     *      java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#post(Function, Class)
      */
     public static <R> HttpRequestCompletion<R> post(
         Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder, Class<R> responseType) {
@@ -339,7 +323,7 @@ public final class HttpAsync {
      *
      * @param url the url
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String)
      */
     public static HttpRequestCompletion<String> post(String url) {
         return CLIENT.post(url);
@@ -351,8 +335,7 @@ public final class HttpAsync {
      * @param url the url
      * @param params the params
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String, Map)
      */
     public static HttpRequestCompletion<String> post(String url, Map<String, Serializable> params) {
         return CLIENT.post(url, params);
@@ -365,8 +348,7 @@ public final class HttpAsync {
      * @param params the params
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String, Map, Map)
      */
     public static HttpRequestCompletion<String> post(String url, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -381,8 +363,7 @@ public final class HttpAsync {
      * @param params the params
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> post(String url, Map<String, Serializable> params,
         Class<R> responseType) {
@@ -398,8 +379,7 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String, Map, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> post(String url, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -412,8 +392,7 @@ public final class HttpAsync {
      * @param url the url
      * @param requestBody the request body
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.lang.Object)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String, Object)
      */
     public static HttpRequestCompletion<String> post(String url, Object requestBody) {
         return CLIENT.post(url, requestBody);
@@ -426,8 +405,7 @@ public final class HttpAsync {
      * @param requestBody the request body
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.lang.Object, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String, Object, Map)
      */
     public static HttpRequestCompletion<String> post(String url, Object requestBody, Map<String, String> headers) {
         return CLIENT.post(url, requestBody, headers);
@@ -441,8 +419,7 @@ public final class HttpAsync {
      * @param requestBody the request body
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.lang.Object, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String, Object, Class)
      */
     public static <R> HttpRequestCompletion<R> post(String url, Object requestBody, Class<R> responseType) {
         return CLIENT.post(url, requestBody, responseType);
@@ -457,8 +434,7 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.lang.Object, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String, Object, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> post(String url, Object requestBody, Map<String, String> headers,
         Class<R> responseType) {
@@ -470,7 +446,7 @@ public final class HttpAsync {
      *
      * @param requestBuilder the request builder
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpClient#put(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(Function)
      */
     public static HttpRequestCompletion<String> put(
         Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
@@ -485,8 +461,7 @@ public final class HttpAsync {
      * @param params the params
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClientImpl#put(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#put(String, Object, Map, Map)
      */
     public static HttpRequestCompletion<String> put(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -503,8 +478,7 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClientImpl#put(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#put(String, Object, Map, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> put(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -518,8 +492,7 @@ public final class HttpAsync {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClient#put(java.util.function.Function,
-     *      java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#put(Function, Class)
      */
     public static <R> HttpRequestCompletion<R> put(
         Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder, Class<R> responseType) {
@@ -531,7 +504,7 @@ public final class HttpAsync {
      *
      * @param url the url
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String)
      */
     public static HttpRequestCompletion<String> put(String url) {
         return CLIENT.put(url);
@@ -543,8 +516,8 @@ public final class HttpAsync {
      * @param url the url
      * @param params the params
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      Map)
      */
     public static HttpRequestCompletion<String> put(String url, Map<String, Serializable> params) {
         return CLIENT.put(url, params);
@@ -557,8 +530,8 @@ public final class HttpAsync {
      * @param params the params
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      Map, Map)
      */
     public static HttpRequestCompletion<String> put(String url, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -573,8 +546,8 @@ public final class HttpAsync {
      * @param params the params
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      Map, Class)
      */
     public static <R> HttpRequestCompletion<R> put(String url, Map<String, Serializable> params,
         Class<R> responseType) {
@@ -590,8 +563,8 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      Map, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> put(String url, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -604,8 +577,8 @@ public final class HttpAsync {
      * @param url the url
      * @param requestBody the request body
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.lang.Object)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      Object)
      */
     public static HttpRequestCompletion<String> put(String url, Object requestBody) {
         return CLIENT.put(url, requestBody);
@@ -618,8 +591,8 @@ public final class HttpAsync {
      * @param requestBody the request body
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.lang.Object, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      Object, Map)
      */
     public static HttpRequestCompletion<String> put(String url, Object requestBody, Map<String, String> headers) {
         return CLIENT.put(url, requestBody, headers);
@@ -633,8 +606,8 @@ public final class HttpAsync {
      * @param requestBody the request body
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.lang.Object, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      Object, Class)
      */
     public static <R> HttpRequestCompletion<R> put(String url, Object requestBody, Class<R> responseType) {
         return CLIENT.put(url, requestBody, responseType);
@@ -649,8 +622,8 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.lang.Object, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      Object, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> put(String url, Object requestBody, Map<String, String> headers,
         Class<R> responseType) {
@@ -665,8 +638,8 @@ public final class HttpAsync {
      * @param params the params
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClientImpl#patch(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#patch(String, Object,
+     *      Map, Map)
      */
     public static HttpRequestCompletion<String> patch(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -683,8 +656,8 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClientImpl#patch(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#patch(String, Object,
+     *      Map, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> patch(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -696,7 +669,7 @@ public final class HttpAsync {
      *
      * @param requestBuilder the request builder
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpClient#patch(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(Function)
      */
     public static HttpRequestCompletion<String> patch(
         Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
@@ -710,8 +683,8 @@ public final class HttpAsync {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClient#patch(java.util.function.Function,
-     *      java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#patch(Function,
+     *      Class)
      */
     public static <R> HttpRequestCompletion<R> patch(
         Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder, Class<R> responseType) {
@@ -723,7 +696,7 @@ public final class HttpAsync {
      *
      * @param url the url
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String)
      */
     public static HttpRequestCompletion<String> patch(String url) {
         return CLIENT.patch(url);
@@ -735,8 +708,8 @@ public final class HttpAsync {
      * @param url the url
      * @param params the params
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      Map)
      */
     public static HttpRequestCompletion<String> patch(String url, Map<String, Serializable> params) {
         return CLIENT.patch(url, params);
@@ -749,8 +722,8 @@ public final class HttpAsync {
      * @param params the params
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      Map, Map)
      */
     public static HttpRequestCompletion<String> patch(String url, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -765,8 +738,8 @@ public final class HttpAsync {
      * @param params the params
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      Map, Class)
      */
     public static <R> HttpRequestCompletion<R> patch(String url, Map<String, Serializable> params,
         Class<R> responseType) {
@@ -782,8 +755,8 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      Map, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> patch(String url, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -796,8 +769,8 @@ public final class HttpAsync {
      * @param url the url
      * @param requestBody the request body
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.lang.Object)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      Object)
      */
     public static HttpRequestCompletion<String> patch(String url, Object requestBody) {
         return CLIENT.patch(url, requestBody);
@@ -810,8 +783,8 @@ public final class HttpAsync {
      * @param requestBody the request body
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.lang.Object, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      Object, Map)
      */
     public static HttpRequestCompletion<String> patch(String url, Object requestBody, Map<String, String> headers) {
         return CLIENT.patch(url, requestBody, headers);
@@ -825,8 +798,8 @@ public final class HttpAsync {
      * @param requestBody the request body
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.lang.Object, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      Object, Class)
      */
     public static <R> HttpRequestCompletion<R> patch(String url, Object requestBody, Class<R> responseType) {
         return CLIENT.patch(url, requestBody, responseType);
@@ -841,8 +814,8 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.lang.Object, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      Object, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> patch(String url, Object requestBody, Map<String, String> headers,
         Class<R> responseType) {
@@ -854,7 +827,7 @@ public final class HttpAsync {
      *
      * @param requestBuilder the request builder
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpClient#delete(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(Function)
      */
     public static HttpRequestCompletion<String> delete(
         Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
@@ -868,8 +841,8 @@ public final class HttpAsync {
      * @param params the params
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpClient#delete(java.lang.String, java.util.Map,
-     *      java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String, Map,
+     *      Map)
      */
     public static HttpRequestCompletion<String> delete(String url, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -886,8 +859,8 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClientImpl#delete(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#delete(String, Object,
+     *      Map, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> delete(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -902,8 +875,8 @@ public final class HttpAsync {
      * @param params the params
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClientImpl#delete(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#delete(String, Object,
+     *      Map, Map)
      */
     public static HttpRequestCompletion<String> delete(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -917,8 +890,8 @@ public final class HttpAsync {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClient#delete(java.util.function.Function,
-     *      java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#delete(Function,
+     *      Class)
      */
     public static <R> HttpRequestCompletion<R> delete(
         Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder, Class<R> responseType) {
@@ -934,8 +907,8 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpAsyncClient#delete(java.lang.String, java.util.Map,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpAsyncClient#delete(String, Map,
+     *      Map, Class)
      */
     public static <R> HttpRequestCompletion<R> delete(String url, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -947,7 +920,7 @@ public final class HttpAsync {
      *
      * @param url the url
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String)
      */
     public static HttpRequestCompletion<String> delete(String url) {
         return CLIENT.delete(url);
@@ -959,8 +932,8 @@ public final class HttpAsync {
      * @param url the url
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
-     *      java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
+     *      Map)
      */
     public static HttpRequestCompletion<String> delete(String url, Map<String, String> headers) {
         return CLIENT.delete(url, headers);
@@ -973,8 +946,8 @@ public final class HttpAsync {
      * @param url the url
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
-     *      java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
+     *      Class)
      */
     public static <R> HttpRequestCompletion<R> delete(String url, Class<R> responseType) {
         return CLIENT.delete(url, responseType);
@@ -988,8 +961,8 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
+     *      Map, Class)
      */
     public static <R> HttpRequestCompletion<R> delete(String url, Map<String, String> headers, Class<R> responseType) {
         return CLIENT.delete(url, headers, responseType);
@@ -1001,8 +974,8 @@ public final class HttpAsync {
      * @param url the url
      * @param requestBody the request body
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
-     *      java.lang.Object)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
+     *      Object)
      */
     public static HttpRequestCompletion<String> delete(String url, Object requestBody) {
         return CLIENT.delete(url, requestBody);
@@ -1015,8 +988,8 @@ public final class HttpAsync {
      * @param requestBody the request body
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
-     *      java.lang.Object, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
+     *      Object, Map)
      */
     public static HttpRequestCompletion<String> delete(String url, Object requestBody, Map<String, String> headers) {
         return CLIENT.delete(url, requestBody, headers);
@@ -1030,8 +1003,8 @@ public final class HttpAsync {
      * @param requestBody the request body
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
-     *      java.lang.Object, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
+     *      Object, Class)
      */
     public static <R> HttpRequestCompletion<R> delete(String url, Object requestBody, Class<R> responseType) {
         return CLIENT.delete(url, requestBody, responseType);
@@ -1046,8 +1019,8 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
-     *      java.lang.Object, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
+     *      Object, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> delete(String url, Object requestBody, Map<String, String> headers,
         Class<R> responseType) {
@@ -1060,8 +1033,8 @@ public final class HttpAsync {
      * @param url the url
      * @param output the output
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String,
+     *      OutputStream)
      */
     public static HttpRequestCompletion<Long> download(String url, OutputStream output) {
         return CLIENT.download(url, output);
@@ -1074,8 +1047,8 @@ public final class HttpAsync {
      * @param output the output
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.io.OutputStream, BiConsumer)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String,
+     *      OutputStream, ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(String url, OutputStream output,
         HttpDownloadClient.ProgressConsumer progress) {
@@ -1088,8 +1061,8 @@ public final class HttpAsync {
      * @param url the url
      * @param localFile the local file
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.io.File)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String,
+     *      File)
      */
     public static HttpRequestCompletion<Long> download(String url, File localFile) {
         return CLIENT.download(url, localFile);
@@ -1102,8 +1075,8 @@ public final class HttpAsync {
      * @param localFile the local file
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.io.File, BiConsumer)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String,
+     *      File, ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(String url, File localFile,
         HttpDownloadClient.ProgressConsumer progress) {
@@ -1117,8 +1090,8 @@ public final class HttpAsync {
      * @param params the params
      * @param output the output
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.util.Map, java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String,
+     *      Map, OutputStream)
      */
     public static HttpRequestCompletion<Long> download(String url, Map<String, Serializable> params,
         OutputStream output) {
@@ -1133,8 +1106,8 @@ public final class HttpAsync {
      * @param output the output
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.util.Map, java.io.OutputStream, BiConsumer)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String,
+     *      Map, OutputStream, ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(String url, Map<String, Serializable> params,
         OutputStream output, HttpDownloadClient.ProgressConsumer progress) {
@@ -1148,8 +1121,8 @@ public final class HttpAsync {
      * @param params the params
      * @param localFile the local file
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.util.Map, java.io.File)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String,
+     *      Map, File)
      */
     public static HttpRequestCompletion<Long> download(String url, Map<String, Serializable> params, File localFile) {
         return CLIENT.download(url, params, localFile);
@@ -1163,8 +1136,8 @@ public final class HttpAsync {
      * @param localFile the local file
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.util.Map, java.io.File, BiConsumer)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String,
+     *      Map, File, ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(String url, Map<String, Serializable> params, File localFile,
         HttpDownloadClient.ProgressConsumer progress) {
@@ -1179,8 +1152,8 @@ public final class HttpAsync {
      * @param headers the headers
      * @param localFile the local file
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.util.Map, java.util.Map, java.io.File)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String,
+     *      Map, Map, File)
      */
     public static HttpRequestCompletion<Long> download(String url, Map<String, Serializable> params,
         Map<String, String> headers, File localFile) {
@@ -1196,8 +1169,8 @@ public final class HttpAsync {
      * @param localFile the local file
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.util.Map, java.util.Map, java.io.File, BiConsumer)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String,
+     *      Map, Map, File, ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(String url, Map<String, Serializable> params,
         Map<String, String> headers, File localFile, HttpDownloadClient.ProgressConsumer progress) {
@@ -1212,8 +1185,7 @@ public final class HttpAsync {
      * @param headers the headers
      * @param output the output
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.util.Map, java.util.Map, java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String, Map, Map, OutputStream)
      */
     public static HttpRequestCompletion<Long> download(String url, Map<String, Serializable> params,
         Map<String, String> headers, OutputStream output) {
@@ -1229,8 +1201,8 @@ public final class HttpAsync {
      * @param output the output
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#download(java.lang.String,
-     *      java.util.Map, java.util.Map, java.io.OutputStream, BiConsumer)
+     * @see cn.featherfly.jhttp.HttpSyncClient#download(String, Map, Map, OutputStream,
+     *      ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(String url, Map<String, Serializable> params,
         Map<String, String> headers, OutputStream output, HttpDownloadClient.ProgressConsumer progress) {
@@ -1243,8 +1215,7 @@ public final class HttpAsync {
      * @param httpMethod the http method
      * @param url the url
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod, String)
      */
     public static HttpRequestCompletion<String> request(HttpMethod httpMethod, String url) {
         return CLIENT.request(httpMethod, url);
@@ -1257,8 +1228,7 @@ public final class HttpAsync {
      * @param url the url
      * @param params the params
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod, String, Map)
      */
     public static HttpRequestCompletion<String> request(HttpMethod httpMethod, String url,
         Map<String, Serializable> params) {
@@ -1273,8 +1243,8 @@ public final class HttpAsync {
      * @param params the params
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod,
+     *      String, Map, Map)
      */
     public static HttpRequestCompletion<String> request(HttpMethod httpMethod, String url,
         Map<String, Serializable> params, Map<String, String> headers) {
@@ -1289,8 +1259,7 @@ public final class HttpAsync {
      * @param url the url
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod, String, Class)
      */
     public static <R> HttpRequestCompletion<R> request(HttpMethod httpMethod, String url, Class<R> responseType) {
         return CLIENT.request(httpMethod, url, responseType);
@@ -1305,8 +1274,7 @@ public final class HttpAsync {
      * @param params the params
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod, String, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> request(HttpMethod httpMethod, String url,
         Map<String, Serializable> params, Class<R> responseType) {
@@ -1323,8 +1291,7 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod, String, Map, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> request(HttpMethod httpMethod, String url,
         Map<String, Serializable> params, Map<String, String> headers, Class<R> responseType) {
@@ -1338,8 +1305,7 @@ public final class HttpAsync {
      * @param url the url
      * @param requestBody the request body
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.lang.Object)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod, String, Object)
      */
     public static HttpRequestCompletion<String> request(HttpMethod httpMethod, String url, Object requestBody) {
         return CLIENT.request(httpMethod, url, requestBody);
@@ -1353,8 +1319,7 @@ public final class HttpAsync {
      * @param requestBody the request body
      * @param headers the headers
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.lang.Object, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod, String, Object, Map)
      */
     public static HttpRequestCompletion<String> request(HttpMethod httpMethod, String url, Object requestBody,
         Map<String, String> headers) {
@@ -1370,8 +1335,7 @@ public final class HttpAsync {
      * @param requestBody the request body
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.lang.Object, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod, String, Object, Class)
      */
     public static <R> HttpRequestCompletion<R> request(HttpMethod httpMethod, String url, Object requestBody,
         Class<R> responseType) {
@@ -1388,8 +1352,7 @@ public final class HttpAsync {
      * @param headers the headers
      * @param responseType the response type
      * @return the http request completion
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.lang.Object, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod, String, Object, Map, Class)
      */
     public static <R> HttpRequestCompletion<R> request(HttpMethod httpMethod, String url, Object requestBody,
         Map<String, String> headers, Class<R> responseType) {
@@ -1402,8 +1365,7 @@ public final class HttpAsync {
      * @param requestBuilder the request builder
      * @param output the output
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(java.util.function.Function,
-     *      java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(Function, OutputStream)
      */
     public static HttpRequestCompletion<Long> download(Function<HttpRequestBuilder, HttpRequestAware> requestBuilder,
         OutputStream output) {
@@ -1417,8 +1379,7 @@ public final class HttpAsync {
      * @param url the url
      * @param output the output
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, OutputStream)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url, OutputStream output) {
         return CLIENT.download(httpMethod, url, output);
@@ -1432,9 +1393,8 @@ public final class HttpAsync {
      * @param output the output
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.io.OutputStream,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, OutputStream,
+     *      ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url, OutputStream output,
         ProgressConsumer progress) {
@@ -1448,8 +1408,7 @@ public final class HttpAsync {
      * @param url the url
      * @param localFile the local file
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.io.File)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, File)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url, File localFile) {
         return CLIENT.download(httpMethod, url, localFile);
@@ -1463,8 +1422,8 @@ public final class HttpAsync {
      * @param localFile the local file
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.io.File, cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, File,
+     *      ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url, File localFile,
         ProgressConsumer progress) {
@@ -1479,8 +1438,7 @@ public final class HttpAsync {
      * @param params the params
      * @param output the output
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, Map, OutputStream)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url,
         Map<String, Serializable> params, OutputStream output) {
@@ -1496,9 +1454,8 @@ public final class HttpAsync {
      * @param output the output
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.io.OutputStream,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, Map, OutputStream,
+     *      ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url,
         Map<String, Serializable> params, OutputStream output, ProgressConsumer progress) {
@@ -1513,8 +1470,7 @@ public final class HttpAsync {
      * @param params the params
      * @param localFile the local file
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.io.File)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, Map, File)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url,
         Map<String, Serializable> params, File localFile) {
@@ -1530,9 +1486,8 @@ public final class HttpAsync {
      * @param localFile the local file
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.io.File,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, Map, File,
+     *      ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url,
         Map<String, Serializable> params, File localFile, ProgressConsumer progress) {
@@ -1548,8 +1503,7 @@ public final class HttpAsync {
      * @param headers the headers
      * @param localFile the local file
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map, java.io.File)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, Map, Map, File)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url,
         Map<String, Serializable> params, Map<String, String> headers, File localFile) {
@@ -1566,9 +1520,8 @@ public final class HttpAsync {
      * @param localFile the local file
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map, java.io.File,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, Map, Map, File,
+     *      ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url,
         Map<String, Serializable> params, Map<String, String> headers, File localFile, ProgressConsumer progress) {
@@ -1580,7 +1533,7 @@ public final class HttpAsync {
      *
      * @param requestBuilder the request builder
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpClient#request(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpClient#request(Function)
      */
     public static HttpRequestCompletion<String> request(Function<HttpRequestBuilder, HttpRequestAware> requestBuilder) {
         return CLIENT.request(requestBuilder);
@@ -1595,8 +1548,8 @@ public final class HttpAsync {
      * @param headers the headers
      * @param output the output
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map, java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, Map, Map,
+     *      OutputStream)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url,
         Map<String, Serializable> params, Map<String, String> headers, OutputStream output) {
@@ -1613,9 +1566,8 @@ public final class HttpAsync {
      * @param output the output
      * @param progress the progress
      * @return the http request completion
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map, java.io.OutputStream,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, Map, Map,
+     *      OutputStream, ProgressConsumer)
      */
     public static HttpRequestCompletion<Long> download(HttpMethod httpMethod, String url,
         Map<String, Serializable> params, Map<String, String> headers, OutputStream output, ProgressConsumer progress) {

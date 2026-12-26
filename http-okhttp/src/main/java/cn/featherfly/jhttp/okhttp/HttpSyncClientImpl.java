@@ -52,6 +52,7 @@ public class HttpSyncClientImpl extends AbstractHttpClient<HttpSyncClientImpl> i
      *
      * @param client the client
      * @param headers the headers
+     * @param listeners the listeners
      * @param serialization the serialization
      * @param mediaType the media type
      */
@@ -500,8 +501,8 @@ public class HttpSyncClientImpl extends AbstractHttpClient<HttpSyncClientImpl> i
         return stream0(httpMethod, url, requestBody, params, headers, getFinalListeners(listeners));
     }
 
-    private InputStream stream0(HttpMethod httpMethod, String url, Object requestBody,
-        Map<String, Serializable> params, Map<String, String> headers, Collection<HttpListener> finalListeners) {
+    private InputStream stream0(HttpMethod httpMethod, String url, Object requestBody, Map<String, Serializable> params,
+        Map<String, String> headers, Collection<HttpListener> finalListeners) {
         if (requestBody == null) {
             switch (httpMethod) {
                 case GET:
@@ -530,27 +531,25 @@ public class HttpSyncClientImpl extends AbstractHttpClient<HttpSyncClientImpl> i
                     throw new HttpException("http get method can not send request body");
                 case POST:
                     return stream(new Request.Builder().url(HttpUtils.appendParam(url, params))
-                        .headers(createHeaders(headers, requestBody))
-                        .post(RequestBody.create(getMediaType(requestBody, headers), serialize(requestBody, finalListeners)))
+                        .headers(createHeaders(headers, requestBody)).post(RequestBody
+                            .create(getMediaType(requestBody, headers), serialize(requestBody, finalListeners)))
                         .build());
                 case PUT:
                     return stream(new Request.Builder().url(HttpUtils.appendParam(url, params))
-                        .headers(createHeaders(headers, requestBody))
-                        .put(RequestBody.create(getMediaType(requestBody, headers), serialize(requestBody, finalListeners)))
+                        .headers(createHeaders(headers, requestBody)).put(RequestBody
+                            .create(getMediaType(requestBody, headers), serialize(requestBody, finalListeners)))
                         .build());
                 case DELETE:
                     return stream(new Request.Builder().url(HttpUtils.appendParam(url, params))
-                        .headers(createHeaders(headers, requestBody))
-                        .delete(
-                            RequestBody.create(getMediaType(requestBody, headers), serialize(requestBody, finalListeners)))
+                        .headers(createHeaders(headers, requestBody)).delete(RequestBody
+                            .create(getMediaType(requestBody, headers), serialize(requestBody, finalListeners)))
                         .build());
                 case HEAD:
                     throw new HttpException("http head method can not send request body");
                 case PATCH:
                     return stream(new Request.Builder().url(HttpUtils.appendParam(url, params))
-                        .headers(createHeaders(headers, requestBody))
-                        .patch(
-                            RequestBody.create(getMediaType(requestBody, headers), serialize(requestBody, finalListeners)))
+                        .headers(createHeaders(headers, requestBody)).patch(RequestBody
+                            .create(getMediaType(requestBody, headers), serialize(requestBody, finalListeners)))
                         .build());
                 default:
                     throw new HttpException("unsupport http method " + httpMethod.toString());

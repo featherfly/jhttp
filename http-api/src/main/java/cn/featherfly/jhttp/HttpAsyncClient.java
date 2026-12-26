@@ -2,7 +2,7 @@
 /*
  * All rights Reserved, Designed By zhongj
  * @Title: HttpAsyncClient.java
- * @Package cn.featherfly.common.http
+ * @Package cn.featherfly.jhttp
  * @Description: HttpAsyncClient
  * @author: zhongj
  * @date: 2022-12-02 15:38:02

@@ -37,7 +37,7 @@ public final class HttpRxjava {
      * Checks if is deserialize with content type.
      *
      * @return true, if is deserialize with content type
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#isDeserializeWithContentType()
+     * @see cn.featherfly.jhttp.HttpSyncClient#isDeserializeWithContentType()
      */
     public static boolean isDeserializeWithContentType() {
         return CLIENT.isDeserializeWithContentType();
@@ -48,7 +48,7 @@ public final class HttpRxjava {
      *
      * @param url the url
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(java.lang.String)
      */
     public static Observable<String> get(String url) {
         return CLIENT.get(url);
@@ -60,7 +60,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param params the params
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(String,
      *      java.util.Map)
      */
     public static Observable<String> get(String url, Map<String, Serializable> params) {
@@ -74,8 +74,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(String,
+     *      Map, java.util.Map)
      */
     public static Observable<String> get(String url, Map<String, Serializable> params, Map<String, String> headers) {
         return CLIENT.get(url, params, headers);
@@ -88,7 +88,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(String,
      *      java.lang.Class)
      */
     public static <R> Observable<R> get(String url, Class<R> responseType) {
@@ -103,8 +103,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(String,
+     *      Map, java.lang.Class)
      */
     public static <R> Observable<R> get(String url, Map<String, Serializable> params, Class<R> responseType) {
         return CLIENT.get(url, params, responseType);
@@ -119,8 +119,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#get(java.lang.String,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(String,
+     *      Map, Map, java.lang.Class)
      */
     public static <R> Observable<R> get(String url, Map<String, Serializable> params, Map<String, String> headers,
         Class<R> responseType) {
@@ -132,7 +132,7 @@ public final class HttpRxjava {
      *
      * @param url the url
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(java.lang.String)
      */
     public static Observable<String> head(String url) {
         return CLIENT.head(url);
@@ -144,7 +144,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param params the params
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(String,
      *      java.util.Map)
      */
     public static Observable<String> head(String url, Map<String, Serializable> params) {
@@ -158,8 +158,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(String,
+     *      Map, java.util.Map)
      */
     public static Observable<String> head(String url, Map<String, Serializable> params, Map<String, String> headers) {
         return CLIENT.head(url, params, headers);
@@ -172,7 +172,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(String,
      *      java.lang.Class)
      */
     public static <R> Observable<R> head(String url, Class<R> responseType) {
@@ -187,8 +187,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(String,
+     *      Map, java.lang.Class)
      */
     public static <R> Observable<R> head(String url, Map<String, Serializable> params, Class<R> responseType) {
         return CLIENT.head(url, params, responseType);
@@ -203,8 +203,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#head(java.lang.String,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(String,
+     *      Map, Map, java.lang.Class)
      */
     public static <R> Observable<R> head(String url, Map<String, Serializable> params, Map<String, String> headers,
         Class<R> responseType) {
@@ -216,7 +216,7 @@ public final class HttpRxjava {
      *
      * @param url the url
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(java.lang.String)
      */
     public static Observable<String> post(String url) {
         return CLIENT.post(url);
@@ -228,7 +228,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param params the params
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String,
      *      java.util.Map)
      */
     public static Observable<String> post(String url, Map<String, Serializable> params) {
@@ -242,8 +242,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String,
+     *      Map, java.util.Map)
      */
     public static Observable<String> post(String url, Map<String, Serializable> params, Map<String, String> headers) {
         return CLIENT.post(url, params, headers);
@@ -257,8 +257,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String,
+     *      Map, java.lang.Class)
      */
     public static <R> Observable<R> post(String url, Map<String, Serializable> params, Class<R> responseType) {
         return CLIENT.post(url, params, responseType);
@@ -273,8 +273,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String,
+     *      Map, Map, java.lang.Class)
      */
     public static <R> Observable<R> post(String url, Map<String, Serializable> params, Map<String, String> headers,
         Class<R> responseType) {
@@ -287,7 +287,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param requestBody the request body
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String,
      *      java.lang.Object)
      */
     public static Observable<String> post(String url, Object requestBody) {
@@ -301,7 +301,7 @@ public final class HttpRxjava {
      * @param requestBody the request body
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String,
      *      java.lang.Object, java.util.Map)
      */
     public static Observable<String> post(String url, Object requestBody, Map<String, String> headers) {
@@ -316,7 +316,7 @@ public final class HttpRxjava {
      * @param requestBody the request body
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String,
      *      java.lang.Object, java.lang.Class)
      */
     public static <R> Observable<R> post(String url, Object requestBody, Class<R> responseType) {
@@ -332,8 +332,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#post(java.lang.String,
-     *      java.lang.Object, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(String,
+     *      java.lang.Object, Map, java.lang.Class)
      */
     public static <R> Observable<R> post(String url, Object requestBody, Map<String, String> headers,
         Class<R> responseType) {
@@ -345,7 +345,7 @@ public final class HttpRxjava {
      *
      * @param url the url
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(java.lang.String)
      */
     public static Observable<String> put(String url) {
         return CLIENT.put(url);
@@ -357,7 +357,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param params the params
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
      *      java.util.Map)
      */
     public static Observable<String> put(String url, Map<String, Serializable> params) {
@@ -371,8 +371,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      Map, java.util.Map)
      */
     public static Observable<String> put(String url, Map<String, Serializable> params, Map<String, String> headers) {
         return CLIENT.put(url, params, headers);
@@ -386,8 +386,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      Map, java.lang.Class)
      */
     public static <R> Observable<R> put(String url, Map<String, Serializable> params, Class<R> responseType) {
         return CLIENT.put(url, params, responseType);
@@ -402,8 +402,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      Map, Map, java.lang.Class)
      */
     public static <R> Observable<R> put(String url, Map<String, Serializable> params, Map<String, String> headers,
         Class<R> responseType) {
@@ -416,7 +416,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param requestBody the request body
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
      *      java.lang.Object)
      */
     public static Observable<String> put(String url, Object requestBody) {
@@ -430,7 +430,7 @@ public final class HttpRxjava {
      * @param requestBody the request body
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
      *      java.lang.Object, java.util.Map)
      */
     public static Observable<String> put(String url, Object requestBody, Map<String, String> headers) {
@@ -445,7 +445,7 @@ public final class HttpRxjava {
      * @param requestBody the request body
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
      *      java.lang.Object, java.lang.Class)
      */
     public static <R> Observable<R> put(String url, Object requestBody, Class<R> responseType) {
@@ -461,8 +461,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#put(java.lang.String,
-     *      java.lang.Object, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(String,
+     *      java.lang.Object, Map, java.lang.Class)
      */
     public static <R> Observable<R> put(String url, Object requestBody, Map<String, String> headers,
         Class<R> responseType) {
@@ -474,7 +474,7 @@ public final class HttpRxjava {
      *
      * @param url the url
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(java.lang.String)
      */
     public static Observable<String> patch(String url) {
         return CLIENT.patch(url);
@@ -486,7 +486,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param params the params
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
      *      java.util.Map)
      */
     public static Observable<String> patch(String url, Map<String, Serializable> params) {
@@ -500,8 +500,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      Map, java.util.Map)
      */
     public static Observable<String> patch(String url, Map<String, Serializable> params, Map<String, String> headers) {
         return CLIENT.patch(url, params, headers);
@@ -515,8 +515,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      Map, java.lang.Class)
      */
     public static <R> Observable<R> patch(String url, Map<String, Serializable> params, Class<R> responseType) {
         return CLIENT.patch(url, params, responseType);
@@ -531,8 +531,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      Map, Map, java.lang.Class)
      */
     public static <R> Observable<R> patch(String url, Map<String, Serializable> params, Map<String, String> headers,
         Class<R> responseType) {
@@ -545,7 +545,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param requestBody the request body
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
      *      java.lang.Object)
      */
     public static Observable<String> patch(String url, Object requestBody) {
@@ -559,7 +559,7 @@ public final class HttpRxjava {
      * @param requestBody the request body
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
      *      java.lang.Object, java.util.Map)
      */
     public static Observable<String> patch(String url, Object requestBody, Map<String, String> headers) {
@@ -574,7 +574,7 @@ public final class HttpRxjava {
      * @param requestBody the request body
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
      *      java.lang.Object, java.lang.Class)
      */
     public static <R> Observable<R> patch(String url, Object requestBody, Class<R> responseType) {
@@ -590,8 +590,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#patch(java.lang.String,
-     *      java.lang.Object, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(String,
+     *      java.lang.Object, Map, java.lang.Class)
      */
     public static <R> Observable<R> patch(String url, Object requestBody, Map<String, String> headers,
         Class<R> responseType) {
@@ -603,7 +603,7 @@ public final class HttpRxjava {
      *
      * @param url the url
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(java.lang.String)
      */
     public static Observable<String> delete(String url) {
         return CLIENT.delete(url);
@@ -615,7 +615,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
      *      java.util.Map)
      */
     public static Observable<String> delete(String url, Map<String, String> headers) {
@@ -629,7 +629,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
      *      java.lang.Class)
      */
     public static <R> Observable<R> delete(String url, Class<R> responseType) {
@@ -644,8 +644,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
+     *      Map, java.lang.Class)
      */
     public static <R> Observable<R> delete(String url, Map<String, String> headers, Class<R> responseType) {
         return CLIENT.delete(url, headers, responseType);
@@ -657,7 +657,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param requestBody the request body
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
      *      java.lang.Object)
      */
     public static Observable<String> delete(String url, Object requestBody) {
@@ -671,7 +671,7 @@ public final class HttpRxjava {
      * @param requestBody the request body
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
      *      java.lang.Object, java.util.Map)
      */
     public static Observable<String> delete(String url, Object requestBody, Map<String, String> headers) {
@@ -686,7 +686,7 @@ public final class HttpRxjava {
      * @param requestBody the request body
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
      *      java.lang.Object, java.lang.Class)
      */
     public static <R> Observable<R> delete(String url, Object requestBody, Class<R> responseType) {
@@ -702,8 +702,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#delete(java.lang.String,
-     *      java.lang.Object, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String,
+     *      java.lang.Object, Map, java.lang.Class)
      */
     public static <R> Observable<R> delete(String url, Object requestBody, Map<String, String> headers,
         Class<R> responseType) {
@@ -716,7 +716,7 @@ public final class HttpRxjava {
      * @param httpMethod the http method
      * @param url the url
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod,
      *      java.lang.String)
      */
     public static Observable<String> request(HttpMethod httpMethod, String url) {
@@ -730,8 +730,8 @@ public final class HttpRxjava {
      * @param url the url
      * @param params the params
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod,
+     *      String, java.util.Map)
      */
     public static Observable<String> request(HttpMethod httpMethod, String url, Map<String, Serializable> params) {
         return CLIENT.request(httpMethod, url, params);
@@ -745,8 +745,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod,
+     *      String, Map, java.util.Map)
      */
     public static Observable<String> request(HttpMethod httpMethod, String url, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -761,8 +761,8 @@ public final class HttpRxjava {
      * @param url the url
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod,
+     *      String, java.lang.Class)
      */
     public static <R> Observable<R> request(HttpMethod httpMethod, String url, Class<R> responseType) {
         return CLIENT.request(httpMethod, url, responseType);
@@ -777,8 +777,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod,
+     *      String, Map, java.lang.Class)
      */
     public static <R> Observable<R> request(HttpMethod httpMethod, String url, Map<String, Serializable> params,
         Class<R> responseType) {
@@ -795,8 +795,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod,
+     *      String, Map, Map, java.lang.Class)
      */
     public static <R> Observable<R> request(HttpMethod httpMethod, String url, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -810,8 +810,8 @@ public final class HttpRxjava {
      * @param url the url
      * @param requestBody the request body
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.lang.Object)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod,
+     *      String, java.lang.Object)
      */
     public static Observable<String> request(HttpMethod httpMethod, String url, Object requestBody) {
         return CLIENT.request(httpMethod, url, requestBody);
@@ -825,8 +825,8 @@ public final class HttpRxjava {
      * @param requestBody the request body
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.lang.Object, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod,
+     *      String, java.lang.Object, java.util.Map)
      */
     public static Observable<String> request(HttpMethod httpMethod, String url, Object requestBody,
         Map<String, String> headers) {
@@ -842,8 +842,8 @@ public final class HttpRxjava {
      * @param requestBody the request body
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.lang.Object, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod,
+     *      String, java.lang.Object, java.lang.Class)
      */
     public static <R> Observable<R> request(HttpMethod httpMethod, String url, Object requestBody,
         Class<R> responseType) {
@@ -860,8 +860,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpSyncClientImpl#request(cn.featherfly.common.http.HttpMethod,
-     *      java.lang.String, java.lang.Object, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpSyncClient#request(HttpMethod,
+     *      String, java.lang.Object, Map, java.lang.Class)
      */
     public static <R> Observable<R> request(HttpMethod httpMethod, String url, Object requestBody,
         Map<String, String> headers, Class<R> responseType) {
@@ -874,7 +874,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param output the output
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#download(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#download(String,
      *      java.io.OutputStream)
      */
     public static Observable<Long> download(String url, OutputStream output) {
@@ -887,7 +887,7 @@ public final class HttpRxjava {
      * @param url the url
      * @param localFile the local file
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#download(java.lang.String,
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#download(String,
      *      java.io.File)
      */
     public static Observable<Long> download(String url, File localFile) {
@@ -901,8 +901,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param output the output
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#download(java.lang.String,
-     *      java.util.Map, java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#download(String,
+     *      Map, java.io.OutputStream)
      */
     public static Observable<Long> download(String url, Map<String, Serializable> params, OutputStream output) {
         return CLIENT.download(url, params, output);
@@ -915,8 +915,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param localFile the local file
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#download(java.lang.String,
-     *      java.util.Map, java.io.File)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#download(String,
+     *      Map, java.io.File)
      */
     public static Observable<Long> download(String url, Map<String, Serializable> params, File localFile) {
         return CLIENT.download(url, params, localFile);
@@ -930,8 +930,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param localFile the local file
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#download(java.lang.String,
-     *      java.util.Map, java.util.Map, java.io.File)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#download(String,
+     *      Map, Map, java.io.File)
      */
     public static Observable<Long> download(String url, Map<String, Serializable> params, Map<String, String> headers,
         File localFile) {
@@ -946,8 +946,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param output the output
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#download(java.lang.String,
-     *      java.util.Map, java.util.Map, java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#download(String,
+     *      Map, Map, java.io.OutputStream)
      */
     public static Observable<Long> download(String url, Map<String, Serializable> params, Map<String, String> headers,
         OutputStream output) {
@@ -959,7 +959,7 @@ public final class HttpRxjava {
      *
      * @param requestBuilder the request builder
      * @return the observable
-     * @see cn.featherfly.common.http.HttpClient#get(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#get(Function)
      */
     public static Observable<String> get(Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
         return CLIENT.get(requestBuilder);
@@ -970,7 +970,7 @@ public final class HttpRxjava {
      *
      * @param requestBuilder the request builder
      * @return the observable
-     * @see cn.featherfly.common.http.HttpClient#post(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#post(Function)
      */
     public static Observable<String> post(Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
         return CLIENT.post(requestBuilder);
@@ -981,7 +981,7 @@ public final class HttpRxjava {
      *
      * @param requestBuilder the request builder
      * @return the observable
-     * @see cn.featherfly.common.http.HttpClient#put(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#put(Function)
      */
     public static Observable<String> put(Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
         return CLIENT.put(requestBuilder);
@@ -994,7 +994,7 @@ public final class HttpRxjava {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClient#get(java.util.function.Function,
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#get(java.util.function.Function,
      *      java.lang.Class)
      */
     public static <R> Observable<R> get(Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder,
@@ -1012,8 +1012,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#post(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#post(String, java.lang.Object,
+     *      Map, Map, java.lang.Class)
      */
     public static <R> Observable<R> post(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -1028,8 +1028,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#post(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#post(String, java.lang.Object,
+     *      Map, java.util.Map)
      */
     public static Observable<String> post(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -1046,8 +1046,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#put(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#put(String, java.lang.Object,
+     *      Map, Map, java.lang.Class)
      */
     public static <R> Observable<R> put(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -1061,7 +1061,7 @@ public final class HttpRxjava {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClient#head(java.util.function.Function,
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#head(java.util.function.Function,
      *      java.lang.Class)
      */
     public static <R> Observable<R> head(Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder,
@@ -1074,7 +1074,7 @@ public final class HttpRxjava {
      *
      * @param requestBuilder the request builder
      * @return the observable
-     * @see cn.featherfly.common.http.HttpClient#delete(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(Function)
      */
     public static Observable<String> delete(Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
         return CLIENT.delete(requestBuilder);
@@ -1088,8 +1088,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#put(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#put(String, java.lang.Object,
+     *      Map, java.util.Map)
      */
     public static Observable<String> put(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -1106,8 +1106,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#patch(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#patch(String, java.lang.Object,
+     *      Map, Map, java.lang.Class)
      */
     public static <R> Observable<R> patch(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -1121,7 +1121,7 @@ public final class HttpRxjava {
      * @param params the params
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpClient#delete(java.lang.String, java.util.Map,
+     * @see cn.featherfly.jhttp.HttpSyncClient#delete(String, Map,
      *      java.util.Map)
      */
     public static Observable<String> delete(String url, Map<String, Serializable> params, Map<String, String> headers) {
@@ -1136,8 +1136,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#patch(java.lang.String, java.lang.Object,
-     *      java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#patch(String, java.lang.Object,
+     *      Map, java.util.Map)
      */
     public static Observable<String> patch(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -1151,7 +1151,7 @@ public final class HttpRxjava {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClient#post(java.util.function.Function,
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#post(java.util.function.Function,
      *      java.lang.Class)
      */
     public static <R> Observable<R> post(Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder,
@@ -1164,7 +1164,7 @@ public final class HttpRxjava {
      *
      * @param requestBuilder the request builder
      * @return the observable
-     * @see cn.featherfly.common.http.HttpClient#patch(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#patch(Function)
      */
     public static Observable<String> patch(Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
         return CLIENT.patch(requestBuilder);
@@ -1178,8 +1178,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param headers the headers
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#delete(java.lang.String,
-     *      java.lang.Object, java.util.Map, java.util.Map)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#delete(String,
+     *      java.lang.Object, Map, java.util.Map)
      */
     public static Observable<String> delete(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers) {
@@ -1196,8 +1196,7 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClientImpl#delete(java.lang.String,
-     *      java.lang.Object, java.util.Map, java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#delete(String, Object, Map, Map, Class)
      */
     public static <R> Observable<R> delete(String url, Object requestBody, Map<String, Serializable> params,
         Map<String, String> headers, Class<R> responseType) {
@@ -1209,7 +1208,7 @@ public final class HttpRxjava {
      *
      * @param requestBuilder the request builder
      * @return the observable
-     * @see cn.featherfly.common.http.HttpClient#head(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpSyncClient#head(Function)
      */
     public static Observable<String> head(Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder) {
         return CLIENT.head(requestBuilder);
@@ -1222,7 +1221,7 @@ public final class HttpRxjava {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClient#put(java.util.function.Function,
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#put(java.util.function.Function,
      *      java.lang.Class)
      */
     public static <R> Observable<R> put(Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder,
@@ -1237,7 +1236,7 @@ public final class HttpRxjava {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClient#patch(java.util.function.Function,
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#patch(java.util.function.Function,
      *      java.lang.Class)
      */
     public static <R> Observable<R> patch(Function<FormMethodHttpRequestBuilder, HttpRequestAware> requestBuilder,
@@ -1252,7 +1251,7 @@ public final class HttpRxjava {
      * @param requestBuilder the request builder
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClient#delete(java.util.function.Function,
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#delete(java.util.function.Function,
      *      java.lang.Class)
      */
     public static <R> Observable<R> delete(Function<BasicMethodHttpRequestBuilder, HttpRequestAware> requestBuilder,
@@ -1269,8 +1268,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param responseType the response type
      * @return the observable
-     * @see cn.featherfly.common.http.HttpRxjavaClient#delete(java.lang.String, java.util.Map,
-     *      java.util.Map, java.lang.Class)
+     * @see cn.featherfly.jhttp.HttpRxjavaClient#delete(String, Map,
+     *      Map, java.lang.Class)
      */
     public static <R> Observable<R> delete(String url, Map<String, Serializable> params, Map<String, String> headers,
         Class<R> responseType) {
@@ -1298,8 +1297,8 @@ public final class HttpRxjava {
      * @param url the url
      * @param output the output
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod,
+     *      String, java.io.OutputStream)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, OutputStream output) {
         return CLIENT.download(httpMethod, url, output);
@@ -1312,8 +1311,8 @@ public final class HttpRxjava {
      * @param output the output
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(java.lang.String, java.io.OutputStream,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(String, OutputStream,
+     *      ProgressConsumer)
      */
     public static Observable<Long> download(String url, OutputStream output, ProgressConsumer progress) {
         return CLIENT.download(url, output, progress);
@@ -1327,9 +1326,9 @@ public final class HttpRxjava {
      * @param output the output
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.io.OutputStream,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod,
+     *      String, OutputStream,
+     *      ProgressConsumer)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, OutputStream output,
         ProgressConsumer progress) {
@@ -1343,8 +1342,8 @@ public final class HttpRxjava {
      * @param url the url
      * @param localFile the local file
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.io.File)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod,
+     *      String, java.io.File)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, File localFile) {
         return CLIENT.download(httpMethod, url, localFile);
@@ -1357,8 +1356,8 @@ public final class HttpRxjava {
      * @param localFile the local file
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(java.lang.String, java.io.File,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(String, java.io.File,
+     *      ProgressConsumer)
      */
     public static Observable<Long> download(String url, File localFile, ProgressConsumer progress) {
         return CLIENT.download(url, localFile, progress);
@@ -1372,8 +1371,8 @@ public final class HttpRxjava {
      * @param localFile the local file
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.io.File, cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod,
+     *      String, java.io.File, ProgressConsumer)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, File localFile,
         ProgressConsumer progress) {
@@ -1388,8 +1387,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param output the output
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod,
+     *      String, Map, java.io.OutputStream)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, Map<String, Serializable> params,
         OutputStream output) {
@@ -1404,8 +1403,8 @@ public final class HttpRxjava {
      * @param output the output
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(java.lang.String, java.util.Map,
-     *      java.io.OutputStream, cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(String, Map,
+     *      OutputStream, ProgressConsumer)
      */
     public static Observable<Long> download(String url, Map<String, Serializable> params, OutputStream output,
         ProgressConsumer progress) {
@@ -1421,9 +1420,9 @@ public final class HttpRxjava {
      * @param output the output
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.io.OutputStream,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod,
+     *      String, Map, OutputStream,
+     *      ProgressConsumer)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, Map<String, Serializable> params,
         OutputStream output, ProgressConsumer progress) {
@@ -1438,8 +1437,8 @@ public final class HttpRxjava {
      * @param params the params
      * @param localFile the local file
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.io.File)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod,
+     *      String, Map, java.io.File)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, Map<String, Serializable> params,
         File localFile) {
@@ -1454,8 +1453,8 @@ public final class HttpRxjava {
      * @param localFile the local file
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(java.lang.String, java.util.Map,
-     *      java.io.File, cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(String, Map,
+     *      java.io.File, ProgressConsumer)
      */
     public static Observable<Long> download(String url, Map<String, Serializable> params, File localFile,
         ProgressConsumer progress) {
@@ -1471,9 +1470,9 @@ public final class HttpRxjava {
      * @param localFile the local file
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.io.File,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod,
+     *      String, Map, java.io.File,
+     *      ProgressConsumer)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, Map<String, Serializable> params,
         File localFile, ProgressConsumer progress) {
@@ -1489,8 +1488,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param localFile the local file
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map, java.io.File)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod,
+     *      String, Map, Map, java.io.File)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, Map<String, Serializable> params,
         Map<String, String> headers, File localFile) {
@@ -1506,8 +1505,8 @@ public final class HttpRxjava {
      * @param localFile the local file
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(java.lang.String, java.util.Map,
-     *      java.util.Map, java.io.File, cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(String, Map,
+     *      Map, java.io.File, ProgressConsumer)
      */
     public static Observable<Long> download(String url, Map<String, Serializable> params, Map<String, String> headers,
         File localFile, ProgressConsumer progress) {
@@ -1524,9 +1523,9 @@ public final class HttpRxjava {
      * @param localFile the local file
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map, java.io.File,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod,
+     *      String, Map, Map, java.io.File,
+     *      ProgressConsumer)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, Map<String, Serializable> params,
         Map<String, String> headers, File localFile, ProgressConsumer progress) {
@@ -1538,7 +1537,7 @@ public final class HttpRxjava {
      *
      * @param requestBuilder the request builder
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpClient#request(java.util.function.Function)
+     * @see cn.featherfly.jhttp.HttpClient#request(Function)
      */
     public static Observable<String> request(Function<HttpRequestBuilder, HttpRequestAware> requestBuilder) {
         return CLIENT.request(requestBuilder);
@@ -1553,8 +1552,8 @@ public final class HttpRxjava {
      * @param headers the headers
      * @param output the output
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map, java.io.OutputStream)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod,
+     *      String, Map, Map, java.io.OutputStream)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, Map<String, Serializable> params,
         Map<String, String> headers, OutputStream output) {
@@ -1570,9 +1569,9 @@ public final class HttpRxjava {
      * @param output the output
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(java.lang.String, java.util.Map,
-     *      java.util.Map, java.io.OutputStream,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(String, Map,
+     *      Map, OutputStream,
+     *      ProgressConsumer)
      */
     public static Observable<Long> download(String url, Map<String, Serializable> params, Map<String, String> headers,
         OutputStream output, ProgressConsumer progress) {
@@ -1589,9 +1588,8 @@ public final class HttpRxjava {
      * @param output the output
      * @param progress the progress
      * @return the observable
-     * @see cn.featherfly.jhttp.HttpDownloadClient#download(cn.featherfly.jhttp.HttpMethod,
-     *      java.lang.String, java.util.Map, java.util.Map, java.io.OutputStream,
-     *      cn.featherfly.jhttp.HttpDownloadClient.ProgressConsumer)
+     * @see cn.featherfly.jhttp.HttpDownloadClient#download(HttpMethod, String, Map, Map,
+     *      OutputStream, ProgressConsumer)
      */
     public static Observable<Long> download(HttpMethod httpMethod, String url, Map<String, Serializable> params,
         Map<String, String> headers, OutputStream output, ProgressConsumer progress) {

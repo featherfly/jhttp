@@ -2,7 +2,7 @@
 /*
  * All rights Reserved, Designed By zhongj
  * @Title: Client.java
- * @Package cn.featherfly.common.http
+ * @Package cn.featherfly.jhttp
  * @Description: Client
  * @author: zhongj
  * @date: 2022-11-07 17:25:07

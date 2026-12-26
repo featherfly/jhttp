@@ -2,7 +2,7 @@
 /*
  * All rights Reserved, Designed By zhongj
  * @Title: UploadFile.java
- * @Package cn.featherfly.common.http
+ * @Package cn.featherfly.jhttp
  * @Description: UploadFile
  * @author: zhongj
  * @date: 2022-10-28 12:34:28

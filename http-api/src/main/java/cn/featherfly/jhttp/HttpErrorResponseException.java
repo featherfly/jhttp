@@ -2,7 +2,7 @@
 /*
  * All rights Reserved, Designed By zhongj
  * @Title: HttpErrorResponseException.java
- * @Package cn.featherfly.common.http
+ * @Package cn.featherfly.jhttp
  * @Description: HttpErrorResponseException
  * @author: zhongj
  * @date: 2022-11-08 11:59:08

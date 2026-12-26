@@ -12,7 +12,6 @@ package cn.featherfly.jhttp.request;
  * HttpRequestAware.
  *
  * @author zhongj
- * @param <T> the generic type
  */
 public interface HttpRequestAware {
 
