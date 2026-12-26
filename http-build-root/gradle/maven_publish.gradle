@@ -55,10 +55,10 @@ publishing {
             artifact sourcesJar
             artifact javadocJar
             groupId = group
-            artifactId = archivesBaseName
+            artifactId = project.name
             version = getFinalVersion()
             pom {
-                name = archivesBaseName
+                name = project.name
                 packaging = POM_Packaging
                 description = POM_DESCRIPTION
                 url = POM_URL

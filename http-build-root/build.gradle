@@ -50,13 +50,13 @@ dependencies {
 
 def publishAllModulesLocal = task("allModulesPublishLocal", group: 'publishing') {}
 getSubprojects().each { p ->
-    def publishTask = project(":"+ p.name).tasks.findByName("publishReleasePublicationToMavenLocal")
+    def publishTask = project(":"+ p.name).tasks.findByName("publishMavenPublicationToMavenLocal")
     if (publishTask != null) publishAllModulesLocal.dependsOn(publishTask)
 }
 
 def publishAllModulesRepository = task("allModulesPublishRepository", group: 'publishing') {}
 getSubprojects().each { p ->
-    def publishTask = project(":"+ p.name).tasks.findByName("publishReleasePublicationToMavenRepository")
+    def publishTask = project(":"+ p.name).tasks.findByName("publishMavenPublicationToMavenRepository")
     if (publishTask != null) publishAllModulesRepository.dependsOn(publishTask)
 }
 

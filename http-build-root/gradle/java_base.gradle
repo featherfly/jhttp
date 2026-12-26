@@ -17,7 +17,7 @@ tasks.withType(Javadoc) {
 }
 
 jar {
-    manifest.attributes 'Build-Name': archivesBaseName
+    manifest.attributes 'Build-Name': project.name
     manifest.attributes 'Build-By': "zhong ji"
     manifest.attributes 'Build-JDK' : jdkVersion
     manifest.attributes 'Build-Tool' : "gradle " + gradle.gradleVersion
